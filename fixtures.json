@@ -1,0 +1,95 @@
+{
+  "version": "0.4.0",
+  "status": "private-prototype",
+  "cases": [
+    {
+      "id": "joining",
+      "text": "سلام جميل",
+      "direction": "rtl",
+      "checks": [
+        "joining",
+        "glyph-order"
+      ]
+    },
+    {
+      "id": "marks",
+      "text": "مُحَمَّدٌ يَكْتُبُ",
+      "direction": "rtl",
+      "checks": [
+        "mark-placement",
+        "clipping"
+      ]
+    },
+    {
+      "id": "bidi",
+      "text": "الإصدار 2027 — PDF 2.0",
+      "direction": "rtl",
+      "checks": [
+        "bidi-order",
+        "digits"
+      ]
+    },
+    {
+      "id": "wrap",
+      "text": "هذه جملة عربية طويلة لاختبار التفاف النص داخل مساحة ضيقة",
+      "direction": "rtl",
+      "checks": [
+        "wrapping",
+        "clipping"
+      ]
+    },
+    {
+      "id": "lam-alef",
+      "text": "لا لَا لأ لإ",
+      "direction": "rtl",
+      "checks": [
+        "ligatures",
+        "mark-placement"
+      ]
+    },
+    {
+      "id": "punctuation",
+      "text": "هل انتهى العمل؟ نعم، انتهى.",
+      "direction": "rtl",
+      "checks": [
+        "punctuation-order"
+      ]
+    },
+    {
+      "id": "arabic-digits",
+      "text": "المجموع ١٢٣٫٤٥ ريال (123.45 QAR)",
+      "direction": "rtl",
+      "checks": [
+        "bidi-order",
+        "digits"
+      ]
+    },
+    {
+      "id": "combining-marks",
+      "text": "مُدَرِّسٌ وَمُدَرِّسَةٌ",
+      "direction": "rtl",
+      "checks": [
+        "mark-placement",
+        "clipping"
+      ]
+    },
+    {
+      "id": "mixed-brackets",
+      "text": "راجع الملف (report.pdf) ثم الصفحة 12.",
+      "direction": "rtl",
+      "checks": [
+        "bidi-order",
+        "punctuation-order"
+      ]
+    },
+    {
+      "id": "long-token",
+      "text": "المسؤولياتوالاختصاصاتوالإجراءاتوالتنظيمات",
+      "direction": "rtl",
+      "checks": [
+        "wrapping",
+        "clipping"
+      ]
+    }
+  ]
+}
