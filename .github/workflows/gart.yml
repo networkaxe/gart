@@ -1,0 +1,56 @@
+name: GART Fixture Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: gart-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+      - run: node check.mjs
+      - run: node --test compare.test.mjs
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Collect dependency evidence
+        run: |
+          mkdir -p artifacts
+          cp package-lock.json artifacts/package-lock.json
+          npm audit --json > artifacts/npm-audit.json || echo 'Audit requires review; see report'
+          npm ls --all --json > artifacts/dependency-tree.json
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: node --test pixel-compare.test.mjs
+      - run: npm run test:browser
+      - if: always()
+        run: |
+          if test -f artifacts/report.json; then cat artifacts/report.json; fi
+      - name: Retain rendering evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: gart-rendering-evidence
+          path: artifacts/
+          retention-days: 7
+          if-no-files-found: warn
